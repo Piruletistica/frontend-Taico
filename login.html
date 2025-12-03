@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://kit.fontawesome.com/TU_CODIGO_AQUI.js" crossorigin="anonymous"></script>
+
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #eef2ff;
+        }
+        .marco-blanco {
+            background-color: white; /* **Fondo blanco** */
+            border-radius: 15px; /* Bordes levemente redondeados para el marco */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Sombra para que destaque */
+            padding: 20px; /* Espacio para que el marco blanco se vea alrededor del gris */
+        }
+
+        .login-container {
+            background-color: #c1d8ee;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: none;
+        }
+        .login-container h2 {
+            margin-bottom: 20px;
+        }
+        /* Estilo para la imagen del logo */
+        .logo-login {
+    /* Define el ancho máximo para el logo. Ajusta este valor. */
+            width: 150px; 
+    
+    /* Centrar la imagen (Funciona si el contenedor la trata como 'block' o 'inline') */
+            display: block; 
+            margin: 0 auto; /* Centra el elemento de bloque horizontalmente */
+    
+    /* Espacio debajo del logo para separarlo del título */
+            margin-bottom: 20px; 
+        }
+        .input-morado {
+            border: 2px solid #c7d2fe; /* Borde gris sutil por defecto */
+            border-radius: 20px; /* Bordes redondeados */
+            padding: 10px 15px;
+            width: 100%;
+            transition: border-color 0.3s, box-shadow 0.3s; /* Transición suave */
+        }
+        /* El estilo clave: cuando el input está ENFOCADO */
+        .input-morado:focus {/* Propiedad clave para el color del borde.También se usa 'outline' o 'box-shadow' para el brillo.                                                                                        */
+            border-color: #7c4dff; /* El color morado visible */                              
+            box-shadow: 0 0 0 4px rgba(124, 77, 255, 0.5); /* box-shadow crea el efecto de brillo exterior.
+                                            El color 'rgba(124, 77, 255, 0.5)' es el morado con un 50% de opacidad.                                                               */
+            outline: none; /* Esto elimina el borde de enfoque predeterminado del navegador */
+        }
+        .boton-ingresar { /* Color de fondo y texto */
+            background-color: #4f46e5; /* Un tono de morado similar al de la imagen */
+            color: white;
+        /* Forma y padding */
+            border: none; /* Quita el borde por defecto */
+            border-radius: 50px; /* Hace las esquinas muy redondeadas (casi ovaladas) */
+            padding: 12px 30px; /* Espacio interno para que se vea grande */
+    
+        /* Fuente y alineación del texto */
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer; /* Indica que es clickeable */
+    
+        /* Sombra ligera para darle profundidad (opcional) */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    
+        /* Asegura que el contenido (texto/icono) esté centrado si hay más elementos */
+            display: block;
+            margin: 0 auto;
+            justify-content: center;
+            align-items: center;
+            width: 50%; /* Si quieres que ocupe todo el ancho del contenedor */
+        }
+        /* Opcional: Efecto al pasar el mouse (hover) */
+        .boton-ingresar:hover {
+            background-color: #3730a3; /* Un color diferente para el hover*/
+            text-decoration: none; 
+            color: white;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="marco-blanco">
+        <div class="login-container">
+            <img src="https://taico.cl/wp-content/uploads/2024/04/logo_negro-1.png" alt="Logo Taico" class="logo-login">
+            <hr class="w-25 pb-1" />
+            <h2 style="color: #3730a3"; class="text-center">Dotación docente para </h2>
+            <h2 style="color: #3730a3;">establecimientos educacionales</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label style="color: #3730a3;" for="rut">RUT</label>
+                    <input type="text" id="rut" name="rut" class="input-morado" placeholder="Ingrese su RUT, sin puntos y con guión" required>
+                </div>
+                <div class="form-group">
+                    <label style="color: #3730a3;"for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" class="input-morado" placeholder="Ingrese su contraseña" required>
+                    <p style="color: #3730a3" class="forgot-password-link" >¿Olvidaste tu contraseña? <a href="/forgot-password.html">Haz clic aquí</a>
+                    </p>
+                </div>
+                <button type="submit" class="boton-ingresar">Ingresar</button>
+            </form>
+        <div id="error" class="text-danger mt-3"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        const form = document.getElementById('loginForm');
+
+        form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const rut = document.getElementById('rut').value;
+    const password = document.getElementById('password').value;
+
+    try {
+        const response = await axios.post('http://localhost:3000/login', {
+            rut,
+            password
+        });
+
+        if (response.data.token) {
+            // Guardar el token en localStorage
+            localStorage.setItem('token', response.data.token);
+
+            // Redirigir a la página adecuada según el perfil
+            window.location.href = 'menu.html';
+        }
+    } catch (error) {
+        document.getElementById('error').textContent = 'RUT o contraseña incorrectos';
+    }
+});
+    </script>
+  
+</body>
+</html>

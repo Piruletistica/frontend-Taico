@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración de Usuarios</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/css/bootstrap.min.css"
+        integrity="sha384-TX8t27EcRE3e/ihU7zmQxVncDAy5uIKz4rEkgIXeMed4M0jlfIDPvg6uqKI2xXr2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+</head>
+
+<body class="p-5" style="background-color: #eef2ff;">
+
+    <div class="logo-container">
+        <img src="https://taico.cl/wp-content/uploads/2024/04/logo_negro-1.png" alt="Logo Taico" class="logo-admin">
+    </div>
+    <h4 class="text-center pb-0 mb-0" style="color: #3730a3">Administración de Usuarios</h4>
+    <hr class="w-50 mx-auto pb-1" />
+
+    <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg"> 
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editModalLabel">Editar Usuarios</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="editUser">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-field-group">
+                                    <label style="color: #3730a3;" for="NombreSostenedor">Nombre Sostenedor:</label>
+                                    <input class="form-control input-morado" type="text" id="NombreSostenedor" name="NombreSostenedor" placeholder="Ingrese el nombre del sostenedor del establecimiento">
+                                </div>
+                                <div class="form-field-group">
+                                    <label style="color: #3730a3;" for="rutSostenedor">Rut Sostenedor:</label>
+                                    <input class="form-control input-morado" type="text" id="rutSostenedor" name="rutSostenedor" placeholder="Ingrese el rut del sostenedor del establecimiento">
+                                </div>
+                                <div class="form-field-group">
+                                    <label style="color: #3730a3;" for="RBD">RBD Colegio:</label>
+                                    <input class="form-control input-morado" type="text" id="RBD" name="RBD" required placeholder="Ingrese el RBD del establecimiento">
+                                </div>
+                                <div class="form-field-group">
+                                    <label style="color: #3730a3;" for="establecimiento">Nombre Establecimiento:</label>
+                                    <input class="form-control input-morado" type="text" id="establecimiento" name="establecimiento" required placeholder="Ingrese el nombre del establecimiento">
+                                    
+                                </div>
+                                <div class="form-field-group">
+                                    <label style="color: #3730a3;" for="correoElectronico">Correo electrónico:</label>
+                                    <input class="form-control input-morado" type="text" id="correoElectronico" name="correoElectronico" required placeholder="Ingrese correo electrónico del usuario">
+                                    
+                                </div>
+                            </div>
+                             <div class="col-md-6">
+                                <div class="form-field-group">
+                                    <label style="color: #3730a3;" for="nombreUsuario">Nombre usuario:</label>
+                                    <input class="form-control input-morado" type="text" id="nombreUsuario" name="nombreUsuario" placeholder="Ingrese el nombre de usuario">
+                                </div>
+                                <div class="form-field-group">
+                                    <label style="color: #3730a3;" for="password">Contraseña:</label>
+                                    <input class="form-control input-morado" type="password" id="password" name="password" placeholder="Defina la contraseña">
+                                </div>
+                                <div class="form-field-group">
+                                    <label style="color: #3730a3;" for="perfil">Perfil:</label>
+                                    <select id="perfil" class="form-control input-morado" name="perfil">
+                                        <option value="apoyoFuncionDocente">Administrador</option>
+                                        <option value="apoyoFuncionDocente">Usuario</option>
+                                        <option value="apoyoFuncionDocente">Sostenedor</option>
+                                    </select>
+                                </div>
+                                <div class="form-field-group">
+                                    <label style="color: #3730a3;" for="nombreDirector">Nombre Director:</label>
+                                    <input class="form-control input-morado" type="text" id="nombreDirector" name="nombreDirector" placeholder="Ingrese el nombre del director">
+                                </div>
+                                  <div class="form-field-group">
+                                    <label style="color: #3730a3;" for="celular">Número de celular:</label>
+                                    <input class="form-control input-morado" type="text" id="celular" name="celular" required placeholder="Ingrese el número de celular del usuario">
+                                    
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-danger mt-3">Guardar cambios</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="marco-blanco card-container-admin large-card"> 
+            <div class="login-container">
+                <form id="createUserForm" method="POST" action="/createUser">
+                    <div class="form-group text-center">
+                        <h5 style="color: #3730a3;" class="mb-4">Crear Nuevo Usuario</h5>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-field-group">
+                                    <label style="color: #3730a3;" for="NombreSostenedor1">Nombre Sostenedor:</label>
+                                    <input class="form-control input-morado" type="text" id="NombreSostenedor1" name="NombreSostenedor1" placeholder="Ingrese el nombre del sostenedor del establecimiento">
+                                </div>
+                                <div class="form-field-group">
+                                    <label style="color: #3730a3;" for="rutSostenedor1">Rut Sostenedor:</label>
+                                    <input class="form-control input-morado" type="text" id="rutSostenedor1" name="rutSostenedor1" placeholder="Ingrese el rut del sostenedor del establecimiento">
+                                </div>
+                                <div class="form-field-group">
+                                    <label style="color: #3730a3;" for="RBD1">RBD Colegio:</label>
+                                    <input class="form-control input-morado" type="text" id="RBD1" name="RBD1" required placeholder="Ingrese el RBD del establecimiento">
+                                </div>
+                                <div class="form-field-group">
+                                    <label style="color: #3730a3;" for="establecimiento1">Nombre Establecimiento:</label>
+                                    <input class="form-control input-morado" type="text" id="establecimiento1" name="establecimiento1" required placeholder="Ingrese el nombre del establecimiento">
+                                    
+                                </div>
+                                <div class="form-field-group">
+                                    <label style="color: #3730a3;" for="correoElectronico1">Correo electrónico:</label>
+                                    <input class="form-control input-morado" type="text" id="correoElectronico1" name="correoElectronico1" required placeholder="Ingrese correo electrónico del usuario">
+                                    
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-field-group">
+                                    <label style="color: #3730a3;" for="nombreUsuario1">Nombre usuario:</label>
+                                    <input class="form-control input-morado" type="text" id="nombreUsuario1" name="nombreUsuario1" placeholder="Ingrese el nombre de usuario">
+                                </div>
+                                <div class="form-field-group">
+                                    <label style="color: #3730a3;" for="password1">Contraseña:</label>
+                                    <input class="form-control input-morado" type="password" id="password1" name="password1" placeholder="Defina la contraseña">
+                                </div>
+                                <div class="form-field-group">
+                                    <label style="color: #3730a3;" for="perfil1">Perfil:</label>
+                                    <select id="perfil1" class="form-control input-morado" name="perfil1">
+                                        <option value="apoyoFuncionDocente">Administrador</option>
+                                        <option value="apoyoFuncionDocente">Usuario</option>
+                                        <option value="apoyoFuncionDocente">Sostenedor</option>
+                                    </select>
+                                </div>
+                                <div class="form-field-group">
+                                    <label style="color: #3730a3;" for="nombreDirector1">Nombre Director:</label>
+                                    <input class="form-control input-morado" type="text" id="nombreDirector1" name="nombreDirector1" placeholder="Ingrese el nombre del director">
+                                </div>
+                                  <div class="form-field-group">
+                                    <label style="color: #3730a3;" for="celular1">Número de celular:</label>
+                                    <input class="form-control input-morado" type="text" id="celular1" name="celular1" required placeholder="Ingrese el número de celular del usuario">
+                                    
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="mt-4 boton-ingresar">Crear Usuario</button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="text-center button-group mt-3">
+                <a href="login.html" class="btn boton-secundario-login mr-2">Ir a Login</a>
+                <button id="logoutButton" class="btn boton-secundario-logout ml-2">Cerrar Sesión</button>
+            </div>
+        </div>
+
+
+        <div class="container mt-5" style="width: 75%; max-width: 1100px; margin: auto;">
+            <h2>Usuarios Creados</h2>
+            <table id="usuarios_creados" class="table bg-light" >
+                <thead class="table-header-morado">
+                    <tr>
+                        <th scope="col">Id</th>
+                        <th scope="col">Nombre Sostenedor</th>
+                        <th scope="col">Rut Sostenedor</th>
+                        <th scope="col">RBD Colegio</th>
+                        <th scope="col">Nombre Establecimiento</th>
+                        <th scope="col">Correo Electronico</th>
+                        <th scope="col">Nombre Usuario</th>
+                        <th scope="col">Contraseña</th>
+                        <th scope="col">Perfil</th>
+                        <th scope="col">Nombre Director</th>
+                        <th scope="col">Celular</th>
+                    </tr>
+                </thead>
+                <tbody id="usuarios_creados_body"></tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+    <style>
+
+    body {
+        background-color: #eef2ff;
+    }
+    .marco-blanco {
+        background-color: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        padding: 20px;
+    }
+    .login-container {
+        background-color: #c1d8ee;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: none;
+    }
+    .card-container-admin {
+        width: 90%;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    /* Estilo para ampliar el ancho de la tarjeta */
+    .large-card {
+        max-width: 950px; 
+    }
+    .logo-container {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .logo-admin {
+        width: 50px;
+        display: block;
+        margin: 0 auto;
+        margin-bottom: 20px;
+    }
+    .form-field-group {
+        width: 100%;
+        margin-bottom: 20px; 
+        text-align: left;
+    }
+    .form-field-group label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+    .input-morado {
+        border: 2px solid #c7d2fe;
+        border-radius: 20px;
+        padding: 6px 15px;
+        width: 100%;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .input-morado:focus {
+        border-color: #7c4dff;
+        box-shadow: 0 0 0 4px rgba(124, 77, 255, 0.5);
+        outline: none;
+    }
+    
+    /* 💥 Estilo del botón principal (Crear Usuario) */
+    .boton-ingresar {
+        background-color: #4f46e5;
+        color: white;
+        border: none;
+        border-radius: 50px;
+        padding: 12px 30px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        display: block;
+        margin: 0 auto;
+        width: 80%;
+    }
+    .boton-ingresar:hover {
+        background-color: #3730a3;
+        text-decoration: none;
+        color: white;
+    }
+
+    /* 💥 NUEVOS ESTILOS PARA LOS BOTONES INFERIORES */
+    .boton-secundario-login,
+    .boton-secundario-logout {
+        /* Hereda el color, sombra y borde de boton-ingresar */
+        background-color: #4f46e5 !important;
+        color: white !important;
+        border: none !important;
+        border-radius: 20px !important; /* Bordes redondeados más sutiles que el principal */
+        font-size: 16px !important; /* Mantiene un tamaño de fuente similar al que tenías */
+        font-weight: normal !important;
+        padding: 8px 15px !important; /* Ajusta el padding para mantener el tamaño actual */
+        box-shadow: 0 3px 5px rgba(0, 0, 0, 0.15) !important; /* Sombra sutil similar */
+        transition: background-color 0.3s ease;
+        text-decoration: none;
+    }
+
+    .boton-secundario-login:hover,
+    .boton-secundario-logout:hover {
+        background-color: #3730a3 !important;
+        color: white !important;
+        text-decoration: none;
+    }
+
+    /* Asegura que los botones se vean uno al lado del otro y centrados */
+    .button-group {
+        display: flex;
+        justify-content: space-between; /* 💥 CAMBIO CLAVE: Separa los elementos a los extremos */
+        align-items: center;
+        padding: 0 10px; /* Pequeño padding horizontal para que no toquen el borde */
+        margin-top: 20px;
+        margin-bottom: 5px;
+    }
+
+    .container h2 {
+        text-align: center;
+        color: #3730a3;
+        margin-bottom: 15px;
+    }
+
+    .table-header-morado {
+        background-color: #3730a3 !important;
+        color: white !important;
+        border-radius: 10px 10px 0 0; /* Esquinas superiores redondeadas */
+    }
+
+/* Aplicar un fondo transparente a la tabla para que el estilo de fila se vea bien */
+    #usuarios_creados {
+        background-color: transparent !important; 
+        border-collapse: separate;
+        border-spacing: 0 10px; /* Espacio vertical entre filas */
+        width: 100%;
+    }
+
+/* Estilo para las filas (<tr>) dentro del cuerpo de la tabla */
+    #usuarios_creados_body tr {
+    /* Fondo celeste que usas en el login-container */
+        background-color: #c1d8ee; 
+    /* Marco blanco (usamos box-shadow para simularlo sin interferir con el border-spacing) */
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); 
+        border-radius: 10px; /* Esquinas redondeadas para cada fila */
+        overflow: hidden; /* Asegura que el contenido respete el border-radius */
+    
+    /* Asegurar que las celdas (<td>) de Bootstrap tengan el mismo estilo */
+        display: table-row; 
+    }
+
+/* Ajuste para que las celdas dentro de la fila hereden el fondo y se vean correctamente */
+    #usuarios_creados_body tr td {
+        border: none;
+        padding: 12px;
+    }
+
+/* Quitar bordes y fondo extra de Bootstrap */
+    .table th, .table td {
+        border-top: none;
+    }
+    </style>
+
+    <script>
+
+/*const parametrosperfil = {
+    
+        perfil: ["Administrador","Supervisor de Calidad", "Encargado de Calidad", "Operario de producción"]
+        
+    }
+
+    function actualizarSelectores(perfil1) {
+    const perfil = document.getElementById(perfil1).value;
+    
+
+    const parametros = parametrosPerfil[perfil];
+// Actualizar el selector de perfil
+    perfil.innerHTML = "";
+    parametros.perfil.forEach(opcion => {
+        const optionElement = document.createElement("option");
+        optionElement.value = opcion;
+        optionElement.textContent = opcion;
+        perfil.appendChild(optionElement);
+    });
+}*/
+
+
+        const form = document.getElementById('createUserForm');
+        form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const nombre = document.getElementById('nombre1').value;
+    const rut = document.getElementById('rut1').value;
+    const password = document.getElementById('password1').value;
+    const cargo = document.getElementById('cargo1').value;
+    const token = localStorage.getItem('token'); 
+
+    try {
+        const response = await axios.post('http://localhost:3000/createUser', {
+            nombre,
+            rut,
+            password,
+            cargo
+        }, { 
+            headers: {
+                'x-auth-token': token,
+            }
+            });
+
+        if (response.status === 200) {
+            alert(response.data.message);  // Mostrar el mensaje recibido del backend
+
+            // Crear el objeto usuario con la respuesta recibida
+            const nuevoUsuario = {
+                id: response.data.id,
+                nombre: nombre,
+                rut: rut,
+                cargo: cargo
+            };
+
+            // Agregar el nuevo usuario a la tabla
+            addRow(nuevoUsuario, "usuarios_creados");
+        }
+    } catch (error) {
+        console.error('Error al crear usuario:', error);
+        alert('Error al crear usuario');
+    }
+});
+
+document.addEventListener('DOMContentLoaded', async () => {
+    try {
+        const response = await axios.get('http://localhost:3000/get_AllUsers');
+        const usuarios = response.data;
+        drawTable(usuarios, "usuarios_creados");
+    } catch (error) {
+        console.error('Error al cargar usuarios:', error);
+    }
+});
+
+document.getElementById('logoutButton').addEventListener('click', function() {
+        localStorage.clear(); // Limpia todo el localStorage
+        alert('Has cerrado sesión');
+        window.location.href = 'login.html'; // Redirige a la página de login
+    });
+
+function drawTable(datos, tabla) {
+    const tableBody = document.getElementById(tabla + '_body');
+    tableBody.innerHTML = '';  // Limpiar la tabla antes de agregar nuevos datos
+    datos.forEach(dato => {
+        addRow(dato, tabla);
+    });
+}
+
+function addRow(dato, tabla) {
+    const tableBody = document.getElementById(tabla + '_body');
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+        <td>${dato.id}</td>
+        <td>${dato.nombre}</td>
+        <td>${dato.rut}</td>
+        <td>${dato.cargo}</td>
+        <td>
+            <a href="javascript:void(0);" onclick="editRow(${dato.id}, '${tabla}')"><i class="fas fa-edit"></i></a>
+            <a href="javascript:void(0);" onclick="deleteRow(${dato.id}, '${tabla}')"><i class="fas fa-trash"></i></a>
+        </td>
+    `;
+    tableBody.appendChild(row);
+}
+
+async function refreshTable() {
+    try {
+        const response = await axios.get('http://localhost:3000/get_AllUsers');
+        const usuarios = response.data;
+        drawTable(usuarios, "usuarios_creados");
+    } catch (error) {
+        console.error('Error al cargar usuarios:', error);
+        alert('Error al cargar la tabla de usuarios.');
+    }
+}
+
+    let currentEditId;
+       
+
+        async function editRow(id) {
+            currentEditId = id;
+           
+            const nombreEdit = document.getElementById("editNombre");
+            const rutEdit = document.getElementById("editRut");
+            const passEdit = document.getElementById("editPass");
+            const cargoEdit = document.getElementById("editCargo");
+            const token = localStorage.getItem('token'); 
+            
+
+            $('#editModal').modal('show');
+        }
+
+        document.getElementById("editUser").addEventListener("submit", async (event) => {
+            event.preventDefault();
+            
+            const newNombre = document.getElementById("editNombre").value;
+            const newRut = document.getElementById("editRut").value;
+            const newPass = document.getElementById("editPass").value;
+            const newCargo = document.getElementById("editCargo").value;
+            const token = localStorage.getItem('token'); 
+            
+            try{
+                const response = await fetch(`http://localhost:3000/updateUser/${currentEditId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'x-auth-token': token
+                    },
+                    body: JSON.stringify({
+                        nombre: newNombre,
+                        rut: newRut,
+                        password: newPass,
+                        cargo: newCargo
+                    })
+                });
+                
+                if (response.ok) {
+                    $('#editModal').modal('hide');
+                    refreshTable();
+                    alert("Usuario editado correctamente"); 
+                } else {
+                    alert("Error al editar el usuario.");
+                } 
+            }catch (error) {
+                console.error('Error al editar el usuario:', error);
+                alert("Error al editar el usuario."); 
+            }
+        });
+        
+
+        async function deleteRow(id) {
+    const confirmDelete = confirm("¿Estás seguro de que deseas eliminar este usuario?");
+    if (confirmDelete) {
+        const token = localStorage.getItem('token'); 
+        try {
+            
+            const response = await axios.delete(`http://localhost:3000/deleteUser/${id}`,{
+                headers: {
+                    'x-auth-token': token  // Incluir el token en los headers
+                }
+                
+            });
+            if (response.status === 200) {
+                alert("Usuario eliminado exitosamente");
+                refreshTable(); // Actualiza la tabla de usuarios después de la eliminación
+            }
+        } catch (error) {
+            console.error('Error al eliminar usuario:', error);
+            alert('Error al eliminar usuario');
+        }
+    }
+}
+
+
+</script>
